@@ -17,6 +17,12 @@
   let
     system = "x86_64-linux";
     pkgs = nixpkgs.legacyPackages.${system};
+
+    # A themes folder in the Nix store holding only the pinned PaperMod. The build and `nix develop` both point Hugo here, so local previews and the server use the exact same theme version.
+    themes = pkgs.runCommand "hugo-themes" { } ''
+      mkdir -p $out
+      cp -r ${papermod} $out/PaperMod
+    '';
   in {
     # `nix build` produces the finished site: the contents of Hugo's public/ folder, which nginx serves as its root.
     packages.${system}.default = pkgs.stdenv.mkDerivation {
@@ -24,16 +30,14 @@
       # The git commit the site was built from, so you can tell which version is deployed; "dirty" for uncommitted changes.
       version = self.shortRev or "dirty";
 
-      # Only files tracked by git end up here; that is why themes/PaperMod (gitignored) is not part of the source.
+      # Only files tracked by git end up here.
       src = self;
 
       nativeBuildInputs = [ pkgs.hugo ];
 
       buildPhase = ''
         runHook preBuild
-        mkdir -p themes
-        cp -r ${papermod} themes/PaperMod
-        hugo build --minify
+        hugo build --minify --themesDir ${themes}
         runHook postBuild
       '';
 
@@ -44,9 +48,10 @@
       '';
     };
 
-    # `nix develop` gives a shell with Hugo for `hugo server`; the local theme clone in themes/PaperMod is used there.
+    # `nix develop` gives a shell with Hugo for `hugo server`. Hugo reads any config key from an environment variable named HUGO_<KEY>, so HUGO_THEMESDIR makes it use the pinned theme instead of a themes/ folder in the repo.
     devShells.${system}.default = pkgs.mkShell {
       packages = [ pkgs.hugo ];
+      HUGO_THEMESDIR = "${themes}";
     };
   };
 }

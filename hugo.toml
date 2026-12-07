@@ -11,7 +11,7 @@ locale = 'en-gb'
 # The site's name: browser tab, header link, footer copyright, link previews and RSS feed. Also the big heading on the profile homepage, since profileMode.title is not set.
 title = 'Leon Bernáth'
 
-# The theme to use, i.e. the folder name under themes/.
+# The theme to use, i.e. its folder name inside the themes directory. That directory comes from flake.nix (the pinned PaperMod), not from a themes/ folder in this repo.
 theme = 'PaperMod'
 
 # Page kinds Hugo should not generate. 'taxonomy' and 'term' are the tag/category overview pages and the per-tag pages; remove this line to get them back once posts need tags.
