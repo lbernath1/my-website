@@ -1,0 +1,41 @@
+# Hugo site configuration for leon-bernath.de.
+# Top-level keys are read by Hugo itself; everything under [params] is passed on to the theme (PaperMod).
+
+# The public address of the site. Hugo uses it to build absolute links (RSS feed, link previews, sitemap), so it must match the real domain, including the trailing slash.
+baseURL = 'https://leon-bernath.de/'
+
+# Controls how dates and numbers are formatted, not the language of the text. en-gb gives day-before-month, 24-hour times and English month names ("24 Dec 2026").
+# Careful: Hugo silently falls back to en-us for an unknown locale, without a warning.
+locale = 'en-gb'
+
+# The site's name: browser tab, header link, footer copyright, link previews and RSS feed. Also the big heading on the profile homepage, since profileMode.title is not set.
+title = 'Leon Bernáth'
+
+# The theme to use, i.e. the folder name under themes/.
+theme = 'PaperMod'
+
+# Page kinds Hugo should not generate. 'taxonomy' and 'term' are the tag/category overview pages and the per-tag pages; remove this line to get them back once posts need tags.
+disableKinds = ['taxonomy', 'term']
+
+[params]
+  # How PaperMod shows post dates. ":date_medium" is the locale's medium format, with en-gb "24 Dec 2026", which is unambiguous for readers everywhere.
+  # A fixed Go layout would also work, e.g. '02.01.2006' for "24.12.2026" (Go describes formats by writing the reference date Mon Jan 2 15:04:05 2006 in the desired shape).
+  DateFormat = ':date_medium'
+
+[params.profileMode]
+  # Replace the default homepage (a list of posts) with a profile page: heading, subtitle, optional image, social icons and buttons.
+  enabled = true
+
+  # The line below the heading. Rendered as Markdown, so links like [text](https://…) work.
+  subtitle = 'Website under construction.'
+
+  # Optional, for later:
+  # imageUrl = 'images/me.jpg'    # path inside assets/; Hugo resizes it in production builds. A full https:// URL would load it from another server instead (GDPR).
+  # imageTitle = 'Leon Bernáth'   # alt text for screen readers, also shown as tooltip
+  # imageWidth = 150              # display size in pixels, default 150×150
+  # imageHeight = 150
+
+  # Buttons below the subtitle; links to other sites get a small arrow icon.
+  # [[params.profileMode.buttons]]
+  #   name = 'About'
+  #   url = '/about/'

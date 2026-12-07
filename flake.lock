@@ -1,0 +1,44 @@
+{
+  "nodes": {
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1796497007,
+        "narHash": "sha256-OLXAYm7X3o5DT6GcQrD/RzZ5EzR1gPrAja/KVTvVoYI=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "3c1b4aef12b6d7161428c0a4caf721a9ebc69277",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-26.05",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "papermod": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1792909431,
+        "narHash": "sha256-pDaXyQ4uz8110Xr1oTkoTR7C395GARZcZOQX633wGM0=",
+        "owner": "adityatelange",
+        "repo": "hugo-PaperMod",
+        "rev": "118119693d8b5ac211b939775678310973bcb232",
+        "type": "github"
+      },
+      "original": {
+        "owner": "adityatelange",
+        "repo": "hugo-PaperMod",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "nixpkgs": "nixpkgs",
+        "papermod": "papermod"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
