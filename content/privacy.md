@@ -17,7 +17,8 @@ Leon Bernáth\
 c/o Fachschaftsinitiative Mathematik/Physik/DS\
 Cauerstraße 11\
 91058 Erlangen\
-Germany
+Germany\
+Email: <lbernath-website@posteo.de>
 
 ## What happens when you visit this website
 
@@ -39,7 +40,7 @@ If you switch between the light and dark theme, your browser remembers the choic
 
 ## Your rights
 
-You have the right to access the personal data concerning you (Art. 15 GDPR), to rectification (Art. 16), to erasure (Art. 17), to restriction of processing (Art. 18) and to object to processing (Art. 21). As this website stores no data about its visitors, there will usually be nothing to access or erase. To exercise these rights, write to the address above.
+You have the right to access the personal data concerning you (Art. 15 GDPR), to rectification (Art. 16), to erasure (Art. 17), to restriction of processing (Art. 18) and to object to processing (Art. 21). As this website stores no data about its visitors, there will usually be nothing to access or erase. To exercise these rights, write to the postal or email address above.
 
 You also have the right to lodge a complaint with a data protection supervisory authority (Art. 77 GDPR). The authority responsible for this website is the Bayerisches Landesamt für Datenschutzaufsicht (BayLDA) in Ansbach.
 
