@@ -33,11 +33,19 @@
       # Only files tracked by git end up here.
       src = self;
 
-      nativeBuildInputs = [ pkgs.hugo ];
+      # librsvg provides rsvg-convert, for the PNG icons below.
+      nativeBuildInputs = [ pkgs.hugo pkgs.librsvg ];
 
       buildPhase = ''
         runHook preBuild
         hugo build --minify --themesDir ${themes}
+
+        # PNG icons rendered from static/favicon.svg, so only the SVG lives in git and the PNGs can never drift from it.
+        # 16 and 32 px for browsers without SVG favicon support; 180 px is the iOS home-screen icon. iOS rounds the corners itself and fills transparent ones with black, so that one is rendered as a plain square.
+        rsvg-convert -w 16 -h 16 static/favicon.svg -o public/favicon-16x16.png
+        rsvg-convert -w 32 -h 32 static/favicon.svg -o public/favicon-32x32.png
+        sed 's/rx="12"/rx="0"/' static/favicon.svg | rsvg-convert -w 180 -h 180 -o public/apple-touch-icon.png
+
         runHook postBuild
       '';
 

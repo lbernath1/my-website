@@ -28,7 +28,17 @@ enableRobotsTXT = true
 [params.footer]
   # Extra text in the footer of every page, before "Powered by Hugo & PaperMod". Rendered as Markdown.
   # The Impressum has to be reachable from every page with one click ("leicht erkennbar, unmittelbar erreichbar"), which the footer covers.
-  text = '[Impressum](/impressum/)'
+  text = '[Impressum](/impressum/) · [Privacy](/privacy/)'
+
+[params.assets]
+  # The icons PaperMod links in every page's <head>. Only favicon.svg is in the repo (static/); the PNGs are rendered from it in flake.nix.
+  # The SVG is the main favicon: modern browsers scale it to any size. Browsers without SVG support fall back to the PNGs.
+  favicon = 'favicon.svg'
+  favicon16x16 = 'favicon-16x16.png'
+  favicon32x32 = 'favicon-32x32.png'
+  apple_touch_icon = 'apple-touch-icon.png'
+  # Safari's old "pinned tab" icon. Current Safari uses the regular favicon instead; pointing it at the SVG just avoids a link to a missing file.
+  safari_pinned_tab = 'favicon.svg'
 
 [params.profileMode]
   # Replace the default homepage (a list of posts) with a profile page: heading, subtitle, optional image, social icons and buttons.
