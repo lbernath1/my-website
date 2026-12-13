@@ -1,0 +1,10 @@
+# Git settings for this repo. Git never loads config from tracked files by itself (it could run commands), so each clone opts in once:
+#   git config include.path ../repo.gitconfig
+# The path is relative to .git/config, where the include line ends up.
+
+[alias]
+	# `git ship` = push, then move nixos-config's `website` input to the commit just pushed.
+	# Not a pre-push hook: that runs before GitHub has the commit, and `nix flake update` fetches from GitHub, so it would lock the previous one. Git has no post-push hook.
+	# The function wrapper passes extra arguments (`git ship -u origin main`) to git push instead of appending them after the last command.
+	# Committing, pushing and deploying nixos-config stay manual.
+	ship = "!f() { git push \"$@\" && nix flake update website --flake ~/nixos-config; }; f"

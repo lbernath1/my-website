@@ -15,4 +15,5 @@ Leon Bernáth\
 c/o Fachschaftsinitiative Mathematik/Physik/DS\
 Cauerstraße 11\
 91058 Erlangen\
-Germany
+Germany\
+Email: <lbernath-website@posteo.de>
