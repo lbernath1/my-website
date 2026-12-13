@@ -17,10 +17,18 @@ theme = 'PaperMod'
 # Page kinds Hugo should not generate. 'taxonomy' and 'term' are the tag/category overview pages and the per-tag pages; remove this line to get them back once posts need tags.
 disableKinds = ['taxonomy', 'term']
 
+# Generate /robots.txt from the theme's template: in production it allows all crawlers everywhere and points them to the sitemap.
+enableRobotsTXT = true
+
 [params]
   # How PaperMod shows post dates. ":date_medium" is the locale's medium format, with en-gb "24 Dec 2026", which is unambiguous for readers everywhere.
   # A fixed Go layout would also work, e.g. '02.01.2006' for "24.12.2026" (Go describes formats by writing the reference date Mon Jan 2 15:04:05 2006 in the desired shape).
   DateFormat = ':date_medium'
+
+[params.footer]
+  # Extra text in the footer of every page, before "Powered by Hugo & PaperMod". Rendered as Markdown.
+  # The Impressum has to be reachable from every page with one click ("leicht erkennbar, unmittelbar erreichbar"), which the footer covers.
+  text = '[Impressum](/impressum/)'
 
 [params.profileMode]
   # Replace the default homepage (a list of posts) with a profile page: heading, subtitle, optional image, social icons and buttons.
